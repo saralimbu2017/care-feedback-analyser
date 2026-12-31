@@ -1,0 +1,21 @@
+{
+  "sentiment": {
+    "cross_validation": {
+      "average": 0.666,
+      "positive": 0.873,
+      "neutral": 0.367,
+      "negative": 0.759
+    }
+  },
+  "themes": {
+    "cross_validation": {
+      "average": 0.671,
+      "Staff": 0.793,
+      "Access and waiting": 0.803,
+      "Communication": 0.702,
+      "Environment and food": 0.597,
+      "Location and transport": 0.498,
+      "Activities": 0.632
+    }
+  }
+}
