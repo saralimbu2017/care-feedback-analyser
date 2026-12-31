@@ -1,0 +1,119 @@
+# Care Feedback Analyser
+
+Reads a patient's comment and predicts its **sentiment** (positive, neutral or negative) and the **themes** it mentions, such as staff or waiting times.
+
+> **Status:** in progress. The pipeline, baseline models and local demo work. The error analysis, public demo and final test scores are still to come.
+
+## Why
+
+Care services often receive more written feedback than staff can read. Sorting comments automatically shows what people praise and what needs fixing. This is a learning project that uses real, labelled NHS feedback.
+
+## Quick start
+
+You need Python 3.11 or newer. Run these from the repo folder:
+
+```sh
+python -m venv .venv
+source .venv/bin/activate            # Windows: .venv\Scripts\activate
+pip install -e ".[dev]"
+
+python -m care_feedback.download     # fetch the data and check it
+python -m care_feedback.clean        # one tidy row per unique comment
+python -m care_feedback.train        # train, and save scores to reports/
+streamlit run app/streamlit_app.py   # open the demo
+```
+
+Run the tests with `python -m pytest`. Run `python -m care_feedback.evaluate` to see the mistakes and the cross-trust scores.
+
+## Data
+
+This project uses `v6framework_230831.csv` from [pxtextmining](https://github.com/The-Strategy-Unit/pxtextmining): 7,908 rows of feedback collected through the [NHS Friends and Family Test](https://www.england.nhs.uk/fft/) and labelled by people for sentiment and theme. It covers two NHS trusts.
+
+The data is **not stored in this repository**. The download script fetches one fixed version from the source and checks that it has not changed.
+
+| Column | Used for |
+|---|---|
+| `FFT answer` | The comment, which is the model's input |
+| `Comment sentiment` | 1 (very positive) to 5 (very negative), grouped into three classes |
+| Theme columns | Grouped into six themes |
+| `Respondent ID` | Keeping each person's comments in either training or test data |
+
+## Method
+
+1. Remove blank comments and repeats. If repeats have different sentiment labels, use the most common one and drop ties.
+2. Group the sentiment scores: 1 and 2 are positive, 3 is neutral, 4 and 5 are negative.
+3. Hold back about 20% of respondents for a final test.
+4. Train a TF-IDF and logistic regression model for each task, and compare settings with 5-fold cross-validation.
+5. Next: fine-tune DistilBERT and compare it on the same test set.
+
+## Results so far
+
+These are cross-validation scores on the training data. The test set is being kept for the finished version. F1 runs from 0 to 1, and the average counts every class equally.
+
+| Sentiment | F1 |
+|---|---|
+| Positive | 0.87 |
+| Negative | 0.76 |
+| Neutral | 0.37 |
+| **Average** | **0.67** |
+
+| Theme | F1 |
+|---|---|
+| Access and waiting | 0.80 |
+| Staff | 0.79 |
+| Communication | 0.70 |
+| Activities | 0.63 |
+| Environment and food | 0.60 |
+| Location and transport | 0.50 |
+| **Average** | **0.67** |
+
+**On a trust it has not seen**, the model does worse. Average F1 falls to about 0.60 for sentiment and 0.36 to 0.38 for themes. This is partly because one theme, Activities, appears in only one of the trusts.
+
+## Limitations
+
+- The data is UK feedback on NHS services. It may not work well for other countries or for aged care.
+- Neutral is the weakest class. It has the fewest examples and includes mixed comments.
+- The comments come from two trusts, so their services shape the themes.
+- Labels are people's judgements, and some identical comments were scored differently.
+- Predictions can be wrong. Don't use them to judge a person, staff member or service without reading the comments.
+
+## Privacy
+
+The comments describe real people's care. Please don't try to identify anyone. All example comments in the demo and tests are invented, and the app does not save what you type.
+
+## Roadmap
+
+- [x] Download and cleaning scripts
+- [x] Baseline models and saved results
+- [x] Tests and CI
+- [x] Local Streamlit demo
+- [ ] Error analysis
+- [ ] Public demo
+- [ ] Final test scores and version 1.0
+- [ ] DistilBERT comparison
+
+## Data citation
+
+The source repository has no citation file, so this citation is based on its published details:
+
+> The Strategy Unit and Nottinghamshire Healthcare NHS Foundation Trust, Clinical Development Unit Data Science Team (2023). *pxtextmining: Text Classification of Patient Experience feedback* [dataset `v6framework_230831.csv`]. Funded by NHS England. https://github.com/The-Strategy-Unit/pxtextmining (commit ba6c0a2, accessed 31 December 2026).
+
+```bibtex
+@misc{pxtextmining_v6_2023,
+  author       = {{The Strategy Unit} and {Nottinghamshire Healthcare NHS Foundation Trust, Clinical Development Unit Data Science Team}},
+  title        = {pxtextmining: Text Classification of Patient Experience feedback},
+  year         = {2023},
+  howpublished = {\url{https://github.com/The-Strategy-Unit/pxtextmining}},
+  note         = {Dataset v6framework\_230831.csv, commit ba6c0a2, accessed 31 December 2026. Funded by NHS England}
+}
+```
+
+## Data source and licence
+
+The CSV data used in this project, `v6framework_230831.csv`, is taken from the [pxtextmining](https://github.com/The-Strategy-Unit/pxtextmining) repository, which is an open source project.
+
+pxtextmining is published under the [MIT licence](https://github.com/The-Strategy-Unit/pxtextmining/blob/ba6c0a2f10ca9bb3b964b72afe6047b463095c75/LICENSE), Copyright (c) 2021 NHS England.
+
+The CSV is not stored in this repository. The download script fetches it from pxtextmining. If you share a copy of the data, keep the copyright and licence notice above with it.
+
+This is an independent learning project and is not endorsed by the NHS.
