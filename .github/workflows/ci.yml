@@ -10,4 +10,4 @@ jobs:
           python-version: "3.13"
       - run: pip install -e ".[dev]"
       - run: ruff check .
-      - run: python -m pytests
+      - run: python -m pytest
