@@ -4,6 +4,8 @@ Reads a patient's comment and predicts its **sentiment** (positive, neutral or n
 
 > **Status:** in progress. The pipeline, models, error analysis and local demo work. The final test scores and public demo are still to come.
 
+![Care Feedback Analyser](reports/demo.png)
+
 ## Why
 
 Care services often receive more written feedback than staff can read. Sorting comments automatically shows what people praise and what needs fixing. This is a learning project that uses real, labelled NHS feedback.
