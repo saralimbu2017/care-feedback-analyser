@@ -8,7 +8,7 @@ from sklearn.linear_model import LogisticRegression
 from sklearn.metrics import f1_score
 from sklearn.model_selection import GroupKFold, cross_val_predict
 from sklearn.multiclass import OneVsRestClassifier
-from sklearn.pipeline import Pipeline
+from sklearn.pipeline import make_pipeline, make_union
 
 from care_feedback.clean import THEMES, load_clean
 from care_feedback.split import split
@@ -17,13 +17,15 @@ CLASSES = ["positive", "neutral", "negative"]
 
 
 def make_model(task):
-    """Return an untrained sklearn pipeline for 'sentiment' or 'themes'."""
-    tfidf = TfidfVectorizer(ngram_range=(1, 2), min_df=3, sublinear_tf=True)
-    lr = LogisticRegression(class_weight="balanced", max_iter=3000)
-    # Themes: one comment can have several labels, so train one binary
-    # classifier per theme.
-    clf = OneVsRestClassifier(lr) if task == "themes" else lr
-    return Pipeline([("tfidf", tfidf), ("clf", clf)])
+    words = TfidfVectorizer(ngram_range=(1, 2), min_df=3, sublinear_tf=True)
+    # Pieces of words, so "wait", "waited" and typos share clues.
+    pieces = TfidfVectorizer(
+        analyzer="char_wb", ngram_range=(2, 5), min_df=3, sublinear_tf=True
+    )
+    classifier = LogisticRegression(class_weight="balanced", max_iter=3000)
+    if task == "themes":
+        classifier = OneVsRestClassifier(classifier)
+    return make_pipeline(make_union(words, pieces), classifier)
 
 
 def score(y, predicted, task):
