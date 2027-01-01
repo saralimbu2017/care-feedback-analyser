@@ -2,7 +2,7 @@
 
 Reads a patient's comment and predicts its **sentiment** (positive, neutral or negative) and the **themes** it mentions, such as staff or waiting times.
 
-> **Status:** in progress. The pipeline, baseline models and local demo work. The error analysis, public demo and final test scores are still to come.
+> **Status:** in progress. The pipeline, models, error analysis and local demo work. The final test scores and public demo are still to come.
 
 ## Why
 
@@ -20,7 +20,7 @@ pip install -e ".[dev]"
 python -m care_feedback.download     # fetch the data and check it
 python -m care_feedback.clean        # one tidy row per unique comment
 python -m care_feedback.train        # train, and save scores to reports/
-streamlit run sstreamlit_app.py   # open the demo
+streamlit run streamlit_app.py       # open the demo
 ```
 
 Run the tests with `python -m pytest`. Run `python -m care_feedback.evaluate` to see the mistakes and the cross-trust scores.
@@ -43,7 +43,7 @@ The data is **not stored in this repository**. The download script fetches one f
 1. Remove blank comments and repeats. If repeats have different sentiment labels, use the most common one and drop ties.
 2. Group the sentiment scores: 1 and 2 are positive, 3 is neutral, 4 and 5 are negative.
 3. Hold back about 20% of respondents for a final test.
-4. Train a TF-IDF and logistic regression model for each task, and compare settings with 5-fold cross-validation.
+4. Train a TF-IDF and logistic regression model for each task, using words, two-word phrases and pieces of words. Compare settings with 5-fold cross-validation.
 5. Next: fine-tune DistilBERT and compare it on the same test set.
 
 ## Results so far
@@ -52,22 +52,24 @@ These are cross-validation scores on the training data. The test set is being ke
 
 | Sentiment | F1 |
 |---|---|
-| Positive | 0.87 |
-| Negative | 0.76 |
-| Neutral | 0.37 |
-| **Average** | **0.67** |
+| Positive | 0.88 |
+| Negative | 0.77 |
+| Neutral | 0.40 |
+| **Average** | **0.68** |
 
 | Theme | F1 |
 |---|---|
-| Access and waiting | 0.80 |
-| Staff | 0.79 |
-| Communication | 0.70 |
-| Activities | 0.63 |
-| Environment and food | 0.60 |
-| Location and transport | 0.50 |
-| **Average** | **0.67** |
+| Access and waiting | 0.81 |
+| Staff | 0.81 |
+| Communication | 0.77 |
+| Activities | 0.66 |
+| Environment and food | 0.63 |
+| Location and transport | 0.52 |
+| **Average** | **0.70** |
 
-**On a trust it has not seen**, the model does worse. Average F1 falls to about 0.60 for sentiment and 0.36 to 0.38 for themes. This is partly because one theme, Activities, appears in only one of the trusts.
+**On a trust it has not seen**, the model does worse. Average F1 falls to about 0.60 for sentiment and 0.38 to 0.41 for themes. This is partly because one theme, Activities, appears in only one of the trusts.
+
+See the [error analysis](reports/error_analysis.md) for where the models go wrong and what was tried.
 
 ## Limitations
 
@@ -87,7 +89,7 @@ The comments describe real people's care. Please don't try to identify anyone. A
 - [x] Baseline models and saved results
 - [x] Tests and CI
 - [x] Local Streamlit demo
-- [ ] Error analysis
+- [x] Error analysis
 - [ ] Public demo
 - [ ] Final test scores and version 1.0
 - [ ] DistilBERT comparison

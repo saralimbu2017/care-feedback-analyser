@@ -30,7 +30,7 @@ python -m care_feedback.download     # fetch the CSV and check it
 python -m care_feedback.clean        # write data/processed/comments.csv
 python -m care_feedback.train        # cross-validate, then save models and scores
 python -m care_feedback.evaluate     # show mistakes and cross-trust scores
-streamlit run streamlit_app.py   # open the demo
+streamlit run streamlit_app.py       # open the demo
 ruff check .                         # lint
 python -m pytest                     # test
 ```
@@ -61,13 +61,13 @@ Step 8 is the final test and release. Step 9 compares DistilBERT.
 - The two NHS trusts are shown as `NEAS` and `NHFT`. Activities appears only in `NHFT`.
 - Always read the cleaned file with `load_clean()`. Plain `pd.read_csv` turns the comment "N/A" into a missing value.
 
-## Expected baseline scores
+## Expected scores
 
 These are cross-validation F1 scores. A difference of about 0.02 is normal.
 
-- **Sentiment:** average 0.67 (positive 0.87, negative 0.76, neutral 0.37)
-- **Themes:** average 0.67
-- **Tested on the other trust:** sentiment about 0.60, themes 0.36 to 0.38
+- **Sentiment:** average 0.68 (positive 0.88, negative 0.77, neutral 0.40)
+- **Themes:** average 0.70
+- **Tested on the other trust:** sentiment about 0.60, themes 0.38 to 0.41
 
 ## Tests and CI
 
