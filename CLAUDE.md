@@ -14,7 +14,7 @@ A small Python machine learning project for a public GitHub portfolio. It reads 
 
 1. **Real comments are private.** Never print, quote or copy text from `data/`. Show only counts, scores and column names. Use invented comments in tests, the README, reports and the demo.
 2. **Never commit `data/` or `models/`.** Both must stay in `.gitignore`.
-3. **Do not use the test set.** Never run `train.py --final` unless I say that we are at step 8. Compare ideas with cross-validation only.
+3. **Do not use the test set to choose or tune a model.** The final test for version 1 has been run. Do not run `train.py --final` again unless I ask. Compare ideas with cross-validation only.
 4. **Keep people separate.** Split by `respondent`, so nobody is in both training and test data. Remove repeated comments before splitting. Do not change the `care-v1` text in `split.py`, because that would change the split.
 5. **Report results honestly.** Do not change settings just to reach an expected score. A sudden jump in F1 probably means a data leak.
 6. **No licence for this project's code.** Do not add a `LICENSE` file or call the project open source. The README credits the data source, pxtextmining (MIT, Copyright (c) 2021 NHS England). Keep that credit.
@@ -68,6 +68,7 @@ These are cross-validation F1 scores. A difference of about 0.02 is normal.
 - **Sentiment:** average 0.68 (positive 0.88, negative 0.77, neutral 0.40)
 - **Themes:** average 0.70
 - **Tested on the other trust:** sentiment about 0.60, themes 0.38 to 0.41
+- **Final test, version 1:** sentiment 0.67, themes 0.72
 
 ## Tests and CI
 

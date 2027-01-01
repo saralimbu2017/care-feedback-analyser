@@ -1,6 +1,6 @@
 # Error analysis
 
-This report covers where the baseline models go wrong, one change that helped, and what still does not work. All scores are F1 from 5-fold cross-validation on the training data. The final test set has not been used. No patient comments are quoted.
+This report covers where the baseline models go wrong, one change that helped, and what still does not work. All scores are F1 from 5-fold cross-validation on the training data, from before the final test. The final test scores are in the [README](../README.md). No patient comments are quoted.
 
 ## Main findings
 
