@@ -30,7 +30,7 @@ python -m care_feedback.download     # fetch the CSV and check it
 python -m care_feedback.clean        # write data/processed/comments.csv
 python -m care_feedback.train        # cross-validate, then save models and scores
 python -m care_feedback.evaluate     # show mistakes and cross-trust scores
-streamlit run app/streamlit_app.py   # open the demo
+streamlit run streamlit_app.py   # open the demo
 ruff check .                         # lint
 python -m pytest                     # test
 ```
@@ -47,7 +47,7 @@ Some of these may not exist yet, because the project is built step by step.
 | `src/care_feedback/train.py` | 5 | `make_model(task)`, `score(...)` and training |
 | `src/care_feedback/evaluate.py` | 6 | Finds mistakes and tests across trusts |
 | `src/care_feedback/predict.py` | 7 | Loads the models and predicts one comment |
-| `app/streamlit_app.py` | 7 | The demo page |
+| `streamlit_app.py` | 7 | The demo page |
 | `reports/metrics.json` | 5 | Saved scores (committed) |
 
 Step 8 is the final test and release. Step 9 compares DistilBERT.

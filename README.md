@@ -20,7 +20,7 @@ pip install -e ".[dev]"
 python -m care_feedback.download     # fetch the data and check it
 python -m care_feedback.clean        # one tidy row per unique comment
 python -m care_feedback.train        # train, and save scores to reports/
-streamlit run app/streamlit_app.py   # open the demo
+streamlit run sstreamlit_app.py   # open the demo
 ```
 
 Run the tests with `python -m pytest`. Run `python -m care_feedback.evaluate` to see the mistakes and the cross-trust scores.
