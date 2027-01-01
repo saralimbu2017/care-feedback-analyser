@@ -5,6 +5,12 @@
       "positive": 0.879,
       "neutral": 0.398,
       "negative": 0.774
+    },
+    "test": {
+      "average": 0.674,
+      "positive": 0.883,
+      "neutral": 0.373,
+      "negative": 0.765
     }
   },
   "themes": {
@@ -16,6 +22,15 @@
       "Environment and food": 0.625,
       "Location and transport": 0.522,
       "Activities": 0.661
+    },
+    "test": {
+      "average": 0.715,
+      "Staff": 0.819,
+      "Access and waiting": 0.826,
+      "Communication": 0.75,
+      "Environment and food": 0.652,
+      "Location and transport": 0.631,
+      "Activities": 0.612
     }
   }
 }
