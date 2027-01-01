@@ -2,7 +2,7 @@
 
 Reads a patient's comment and predicts its **sentiment** (positive, neutral or negative) and the **themes** it mentions, such as staff or waiting times.
 
-> **Status:** in progress. The pipeline, models, error analysis and local demo work. The final test scores and public demo are still to come.
+> **Status:** version 1. The pipeline, models, error analysis and local demo are finished. A public demo and a DistilBERT comparison may follow.
 
 ![Care Feedback Analyser](reports/demo.png)
 
@@ -48,26 +48,28 @@ The data is **not stored in this repository**. The download script fetches one f
 4. Train a TF-IDF and logistic regression model for each task, using words, two-word phrases and pieces of words. Compare settings with 5-fold cross-validation.
 5. Next: fine-tune DistilBERT and compare it on the same test set.
 
-## Results so far
+## Results
 
-These are cross-validation scores on the training data. The test set is being kept for the finished version. F1 runs from 0 to 1, and the average counts every class equally.
+F1 runs from 0 to 1, and the average counts every class equally. Cross-validation uses the training data. The final test uses people the models had never seen, and was run once, after all changes were finished.
 
-| Sentiment | F1 |
-|---|---|
-| Positive | 0.88 |
-| Negative | 0.77 |
-| Neutral | 0.40 |
-| **Average** | **0.68** |
+| Sentiment | Cross-validation | Final test |
+|---|---|---|
+| Positive | 0.88 | 0.88 |
+| Negative | 0.77 | 0.76 |
+| Neutral | 0.40 | 0.37 |
+| **Average** | **0.68** | **0.67** |
 
-| Theme | F1 |
-|---|---|
-| Access and waiting | 0.81 |
-| Staff | 0.81 |
-| Communication | 0.77 |
-| Activities | 0.66 |
-| Environment and food | 0.63 |
-| Location and transport | 0.52 |
-| **Average** | **0.70** |
+| Theme | Cross-validation | Final test |
+|---|---|---|
+| Access and waiting | 0.81 | 0.83 |
+| Staff | 0.81 | 0.82 |
+| Communication | 0.77 | 0.75 |
+| Activities | 0.66 | 0.61 |
+| Environment and food | 0.63 | 0.65 |
+| Location and transport | 0.52 | 0.63 |
+| **Average** | **0.70** | **0.72** |
+
+The final test has 1,052 comments for sentiment and 1,060 for themes. Three themes have few test comments (Activities 27, Environment and food 46, Location and transport 61), so their scores are less certain.
 
 **On a trust it has not seen**, the model does worse. Average F1 falls to about 0.60 for sentiment and 0.38 to 0.41 for themes. This is partly because one theme, Activities, appears in only one of the trusts.
 
@@ -92,8 +94,7 @@ The comments describe real people's care. Please don't try to identify anyone. A
 - [x] Tests and CI
 - [x] Local Streamlit demo
 - [x] Error analysis
-- [ ] Public demo
-- [ ] Final test scores and version 1.0
+- [x] Final test scores and version 1.0
 - [ ] DistilBERT comparison
 
 ## Data citation
