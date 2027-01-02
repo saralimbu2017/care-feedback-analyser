@@ -115,10 +115,12 @@ The source repository has no citation file, so this citation is based on its pub
 
 ## Data source and licence
 
-The CSV data used in this project, `v6framework_230831.csv`, is taken from the [pxtextmining](https://github.com/The-Strategy-Unit/pxtextmining) repository, which is an open source project.
+This project uses open data: `v6framework_230831.csv` from [pxtextmining](https://github.com/The-Strategy-Unit/pxtextmining), an open source project funded by NHS England. Its authors say that two of the six participating NHS trusts agreed to make their data public.
 
-pxtextmining is published under the [MIT licence](https://github.com/The-Strategy-Unit/pxtextmining/blob/ba6c0a2f10ca9bb3b964b72afe6047b463095c75/LICENSE), Copyright (c) 2021 NHS England.
+pxtextmining is published under the [MIT licence](https://github.com/The-Strategy-Unit/pxtextmining/blob/ba6c0a2f10ca9bb3b964b72afe6047b463095c75/LICENSE), Copyright (c) 2021 NHS England. The repository does not state a separate licence for this CSV, so this project treats it as covered by the MIT licence. The Care Opinion data in the same repository has a different, non-commercial licence and is not used here.
 
-The CSV is not stored in this repository. The download script fetches it from pxtextmining. If you share a copy of the data, keep the copyright and licence notice above with it.
+The CSV is not stored in this repository. The download script fetches it from pxtextmining. If you share a copy, include the full MIT licence text with it.
+
+The MIT licence above applies to pxtextmining, not to this project's own code, which has no licence.
 
 This is an independent learning project and is not endorsed by the NHS.
